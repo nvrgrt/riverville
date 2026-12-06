@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리버빌 민원 참여</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 이웃이 건네는 차분하고 단호한 안내 — 공문처럼 또렷하게
+   IDEA: 접수 창구에 놓인 '민원 신청서' 한 장, 이미 채워진 채로
+   PICTURE: 상단의 신청서 카드(제목·본문 미리보기)가 곧 그림
+   COLOUR and TYPE: 한강 남색 #17324D 바탕 띠, 흰 종이, 도장 주황 #E8A33D / Noto Sans KR
+   LAYOUT: 한 열, 휴대폰 우선: 단계 1 정보 → 2 주제 → 3 복사 → 4 접수처 */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f6,#0d1b28);--paper:light-dark(#ffffff,#152636);--ink:light-dark(#14212c,#e8eef3);--mute:light-dark(#5b6b78,#9fb0bd);--navy:#17324D;--line:light-dark(#d5dee5,#2a3f52);--gold:#E8A33D;--teal:light-dark(#1F7A8C,#6cc3d1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 56px}
+h2{font-size:19px;margin:0 0 10px;line-height:1.3}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1b1b;font-weight:900;font-size:14px;margin-right:8px;vertical-align:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+button,.btn{font:inherit;font-weight:700;border-radius:12px;min-height:48px;padding:10px 16px;cursor:pointer;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding:28px 16px 64px}
+.hero .in{max-width:640px;margin:0 auto}
+.hero small{color:#c9d8e4;font-size:14px}
+.hero h1{font-size:clamp(26px,7vw,38px);line-height:1.15;margin:6px 0 10px;font-weight:900;text-wrap:balance}
+.hero p{margin:0;color:#dbe6ee;font-size:16px}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mini span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="in">
+  <small>삼성리버빌 아파트 개발추진준비위원회</small>
+  <h1>3분이면 끝나는<br>리버빌 민원 넣기</h1>
+  <p>동·호수만 넣으면 민원 문장이 완성됩니다. 복사해서 국민신문고에 붙여넣기만 하세요.</p>
+  <div class="mini"><span>① 정보 입력</span><span>② 주제 선택</span><span>③ 복사</span><span>④ 접수</span></div>
+</div></header>
+
+<main class="wrap" style="margin-top:-44px">
+
+<style>
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:light-dark(#f7fafc,#0f2030);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.full{grid-column:1/-1}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1"><span class="step">1</span>내 정보 (선택)</h2>
+  <div class="f">
+    <div><label for="dong">동</label><input id="dong" inputmode="numeric" placeholder="예: 101"></div>
+    <div><label for="ho">호수</label><input id="ho" inputmode="numeric" placeholder="예: 1203"></div>
+    <div class="full"><label for="nm">성명</label><input id="nm" placeholder="예: 홍길동"></div>
+    <div class="full"><label for="me">내가 겪는 불편 한 줄 (선택)</label><input id="me" placeholder="예: 아이 통학길이 공사장 옆이라 걱정됩니다."></div>
+  </div>
+  <p class="hint">입력한 내용은 이 화면에서 문장을 만드는 데만 쓰이고 어디에도 저장·전송되지 않습니다.</p>
+</section>
+
+<style>
+.tabs{display:grid;gap:8px}
+.tab{width:100%;justify-content:flex-start;text-align:left;background:light-dark(#f2f6f9,#10212f);color:var(--ink);border:2px solid transparent;font-weight:500;padding:12px 14px}
+.tab b{display:block;font-size:16px}
+.tab em{font-style:normal;font-size:13px;color:var(--mute)}
+.tab[aria-pressed=true]{border-color:var(--navy);background:light-dark(#e3edf4,#1b3348)}
+.tag{display:inline-block;background:var(--gold);color:#1b1b1b;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px}
+</style>
+<section class="card" aria-labelledby="s2">
+  <h2 id="s2"><span class="step">2</span>민원 주제 고르기</h2>
+  <div class="tabs" id="tabs"></div>
+  <p class="hint">주제마다 한 건씩 따로 넣으면 더 효과적입니다. 하나 접수한 뒤 다른 주제도 넣어 주세요.</p>
+</section>
+
+<style>
+.doc{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.doc .hd{background:light-dark(#f7fafc,#10212f);padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center}
+#title{border:0;border-radius:0;font-weight:700;background:transparent}
+#body{border:0;border-radius:0;min-height:340px;line-height:1.7;background:transparent;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.pri{background:var(--navy);color:#fff}
+.sec{background:light-dark(#e3edf4,#1b3348);color:var(--ink)}
+.ghost{background:transparent;color:var(--teal);min-height:36px;padding:4px 8px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#14212c;color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<section class="card" aria-labelledby="s3">
+  <h2 id="s3"><span class="step">3</span>내용 확인하고 복사하기</h2>
+  <div class="doc">
+    <div class="hd"><span>제목</span></div>
+    <input id="title" aria-label="민원 제목">
+    <div class="hd"><span>내용 (직접 고쳐도 됩니다)</span><button class="ghost" id="alt" type="button">문장 바꾸기 ↻</button></div>
+    <textarea id="body" aria-label="민원 내용"></textarea>
+  </div>
+  <div class="row">
+    <button class="sec" id="cpT" type="button">제목 복사</button>
+    <button class="pri" id="cpB" type="button">내용 복사</button>
+  </div>
+  <p class="hint">'문장 바꾸기'를 누르면 표현이 달라집니다. 이웃과 똑같은 글보다 조금씩 다른 글이 더 무게 있게 읽힙니다.</p>
+</section>
+
+<style>
+.go{display:grid;gap:10px}
+.go a{width:100%;flex-direction:column;align-items:flex-start;text-align:left;padding:14px 16px}
+.go a b{font-size:18px}
+.go a span{font-size:13px;font-weight:400;opacity:.85}
+.main{background:var(--gold);color:#1b1b1b}
+.sub{background:var(--navy);color:#fff}
+ol.how{margin:12px 0 0;padding-left:20px;color:var(--ink)}
+ol.how li{margin-bottom:4px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:28px}
+</style>
+<section class="card" aria-labelledby="s4">
+  <h2 id="s4"><span class="step">4</span>붙여넣고 접수하기</h2>
+  <div class="go">
+    <a class="btn main" href="https://www.epeople.go.kr" target="_blank" rel="noopener"><b>국민신문고 열기 →</b><span>용산구청으로 접수 · 가장 먼저 넣어 주세요</span></a>
+    <a class="btn sub" href="https://eungdapso.seoul.go.kr/" target="_blank" rel="noopener"><b>서울시 응답소 열기 →</b><span>재정비촉진계획을 결정하는 서울시에도 같은 내용을</span></a>
+  </div>
+  <ol class="how">
+    <li>로그인(간편인증) 후 <b>민원신청</b>을 누릅니다.</li>
+    <li>처리기관을 <b>서울특별시 용산구</b>로 고릅니다. (응답소는 서울시로 자동 접수)</li>
+    <li>복사한 <b>제목</b>과 <b>내용</b>을 붙여넣고 신청합니다.</li>
+    <li>접수번호 화면을 캡처해 추진위 단톡방에 올려 주시면 집계에 큰 도움이 됩니다.</li>
+  </ol>
+  <p class="note">버튼이 열리지 않으면 주소창에 epeople.go.kr 또는 eungdapso.seoul.go.kr 을 입력해 주세요.</p>
+</section>
+
+<footer>삼성리버빌 아파트 개발추진준비위원회 · 문의 010-2730-8468</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const T=[
+ {id:'join',name:'한남4구역 편입 요청',tag:'가장 중요',sub:'존치관리구역에서 벗어나 정비 대상에 포함',
+  title:'보광동 151 리버빌아파트 한남4재정비촉진구역 편입 요청',
+  open:['{who} 리버빌아파트가 한남4재정비촉진구역에 편입될 수 있도록 검토를 요청드립니다.','{who} 한남재정비촉진지구 안에서 홀로 남게 되는 리버빌아파트의 문제를 알려드리고자 합니다.'],
+  core:'리버빌아파트는 한남재정비촉진지구 안에 있지만 \'존치관리구역\'으로 남아 한남4구역 정비 대상에서 빠져 있습니다. 4구역 사업이 진행되면 우리 단지는 대규모 공사 현장 한가운데 홀로 남게 되고, 진입로 통행 제한, 장기간의 소음·분진·진동, 지반 안전 우려, 조망·일조 침해를 그대로 떠안게 됩니다. 주변이 모두 새 단지로 바뀐 뒤에도 우리 단지만 낡은 채 고립되어 지역 전체의 계획적 정비 취지에도 맞지 않습니다.',
+  ask:['리버빌아파트를 한남4재정비촉진구역에 편입하는 재정비촉진계획 변경을 검토해 주십시오.','편입이 어렵다면 리버빌을 별도 촉진구역으로 지정하고 용도지역 상향 등 독자 정비가 가능하도록 해 주십시오.','4구역 사업 과정에서 리버빌 주민의 통행·안전·생활환경 피해를 막을 대책을 마련해 주십시오.']},
+ {id:'station',name:'보광역 설치·교통대책 요청',tag:'',sub:'신분당선 (가칭)보광역 무산 우려',
+  title:'신분당선 (가칭)보광역 설치 및 보광동 교통대책 요청',
+  open:['{who} 신분당선 (가칭)보광역 설치와 보광동 일대 교통대책을 요청드립니다.','{who} 신분당선 (가칭)보광역이 무산될 수 있다는 소식에 우려를 전합니다.'],
+  core:'한남뉴타운에는 수만 명이 새로 입주할 예정이지만, 동빙고역이 빠진 데 이어 (가칭)보광역 설치도 구역 간 이견으로 불투명해졌다고 들었습니다. 보광동 일대는 지금도 대중교통이 부족한데, 역이 없다면 4구역 공사로 도로까지 막히는 기간 동안 리버빌 등 기존 주민의 교통 불편은 더 커집니다.',
+  ask:['(가칭)보광역이 설치될 수 있도록 국토교통부·사업자와 적극 협의해 주십시오.','당장 설치가 어렵다면 향후 역을 추가할 수 있는 구조로 노선을 계획하도록 요청해 주십시오.','역 설치 여부와 관계없이 보광동 기존 주민을 위한 버스 노선 등 대체 교통대책을 마련해 주십시오.']},
+ {id:'safety',name:'4구역 공사 피해 대책 요청',tag:'',sub:'통행 차단·안전·소음 대책',
+  title:'한남4구역 공사 중 리버빌아파트 통행·안전 대책 요청',
+  open:['{who} 한남4구역 공사로 예상되는 리버빌아파트 주민 피해에 대한 대책을 요청드립니다.','{who} 한남4구역 철거·공사를 앞두고 리버빌아파트 주민의 안전과 통행 문제를 알려드립니다.'],
+  core:'리버빌아파트는 한남4구역과 맞닿아 있어 공사가 시작되면 보광로5길 등 주요 진입로 이용이 어려워지고, 어르신과 아이들의 보행 안전, 대형 공사차량 통행, 소음·분진·진동, 지하 굴착에 따른 지반 안전이 크게 우려됩니다. 공사 기간도 수년에 이를 것으로 보여 일상생활 피해가 장기화될 수 있습니다.',
+  ask:['공사 기간 리버빌 주민의 안전한 진출입로와 보행로를 확보해 주십시오.','공사 전 리버빌아파트 건물·지반에 대한 사전 안전조사와 계측을 실시해 주십시오.','소음·분진·진동 관리 기준과 피해 발생 시 보상 절차를 주민에게 공개해 주십시오.','4구역 조합·시공사·구청·리버빌 주민이 참여하는 협의체를 만들어 주십시오.']}
+];
+const CLOSE=['검토 결과를 회신해 주시기 바랍니다. 감사합니다.','주민의 목소리를 무겁게 들어주시고 처리 결과를 알려주시기 바랍니다. 감사합니다.'];
+const $=id=>document.getElementById(id);
+let cur=0,v=0;
+const tabs=$('tabs');
+tabs.innerHTML=T.map((t,i)=>`<button class="tab" type="button" data-i="${i}" aria-pressed="${i===0}"><span><b>${t.name}${t.tag?`<span class="tag">${t.tag}</span>`:''}</b><em>${t.sub}</em></span></button>`).join('');
+function who(){
+  const d=$('dong').value.trim().replace(/[^0-9]/g,''),h=$('ho').value.trim().replace(/[^0-9]/g,''),n=$('nm').value.trim();
+  let s='안녕하십니까. 저는 서울 용산구 보광동 151 삼성리버빌아파트';
+  if(d||h) s+=` ${d?d+'동':''}${d&&h?' ':''}${h?h+'호':''}`;
+  s+=n?` 소유주(주민) ${n}입니다.`:' 소유주(주민)입니다.';
+  return s;
+}
+function build(){
+  const t=T[cur],me=$('me').value.trim();
+  const op=t.open[v%t.open.length].replace('{who} ',who()+'\n');
+  let b=op+'\n\n'+t.core+(me?' '+(/[.!?다요]$/.test(me)?me:me+'.'):'')+'\n\n이에 다음과 같이 요청드립니다.\n'+t.ask.map((a,i)=>`${i+1}. ${a}`).join('\n')+'\n\n'+CLOSE[v%CLOSE.length];
+  $('title').value=t.title;$('body').value=b;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=+b.dataset.i;for(const x of tabs.children)x.setAttribute('aria-pressed',x===b);build();$('s3').scrollIntoView({behavior:'smooth',block:'start'})});
+['dong','ho','nm','me'].forEach(id=>$(id).addEventListener('input',build));
+$('alt').addEventListener('click',()=>{v++;build()});
+let tm;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1800)}
+async function copy(el,label){
+  try{await navigator.clipboard.writeText(el.value);toast(label+' 복사됨 ✓')}
+  catch(e){el.focus();el.select();try{document.execCommand('copy');toast(label+' 복사됨 ✓')}catch(_){toast('길게 눌러 직접 복사해 주세요')}}
+}
+$('cpT').addEventListener('click',()=>copy($('title'),'제목'));
+$('cpB').addEventListener('click',()=>copy($('body'),'내용'));
+build();
+}
+</script>
+</body>
+</html>
